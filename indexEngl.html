@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WATER — Special exhibition on the topic of water</title>
+
+    <link
+      href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg-deep: #0b0e13;
+        --surface-glass: rgba(255, 255, 255, 0.03);
+        --text-primary: #f4f6f8;
+        --text-secondary: #a3b0c2;
+        --border-soft: rgba(255, 255, 255, 0.09);
+        --glow-color: rgba(186, 210, 235, 0.13);
+        --font-serif: "Cormorant Garamond", Georgia, serif;
+        --font-sans: "Plus Jakarta Sans", -apple-system, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: var(--font-sans);
+        background: radial-gradient(
+          ellipse at 50% 0%,
+          #17202c 0%,
+          var(--bg-deep) 70%
+        );
+        color: var(--text-primary);
+        min-height: 100vh;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      #intro-screen {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: radial-gradient(circle at 50% 45%, #192433 0%, #090c10 85%);
+        z-index: 100;
+        transition:
+          opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 1.6s cubic-bezier(0.22, 1, 0.36, 1),
+          visibility 1.4s;
+      }
+
+      #intro-screen.hidden {
+        opacity: 0;
+        transform: scale(1.05);
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .ambient-waves {
+        position: absolute;
+        width: 680px;
+        height: 680px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        pointer-events: none;
+        filter: blur(2px);
+      }
+
+      .wave-ring {
+        position: absolute;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          transparent 60%,
+          rgba(210, 230, 250, 0.08) 100%
+        );
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        animation: softRipple 7s infinite cubic-bezier(0.16, 1, 0.3, 1);
+        opacity: 0;
+      }
+
+      .wave-ring:nth-child(2) {
+        animation-delay: 2.3s;
+      }
+      .wave-ring:nth-child(3) {
+        animation-delay: 4.6s;
+      }
+
+      @keyframes softRipple {
+        0% {
+          width: 80px;
+          height: 80px;
+          opacity: 0;
+        }
+        25% {
+          opacity: 0.65;
+        }
+        100% {
+          width: 660px;
+          height: 660px;
+          opacity: 0;
+        }
+      }
+
+      .water-hero {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        padding: 0 20px;
+      }
+
+      .water-eyebrow {
+        font-size: 0.8rem;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+        opacity: 0;
+        animation: gentleReveal 1.6s ease 0.4s forwards;
+      }
+
+      .water-drop-origin {
+        position: relative;
+        display: inline-block;
+      }
+
+      .water-title {
+        font-family: var(--font-serif);
+        font-size: clamp(4.8rem, 15vw, 10.5rem);
+        font-weight: 400;
+        letter-spacing: 0.28em;
+        padding-left: 0.28em;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.14);
+        position: relative;
+        user-select: none;
+      }
+
+      .water-title::after {
+        content: "WATER";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding-left: 0.28em;
+        background: linear-gradient(180deg, #ffffff 0%, #bfd2e6 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        filter: drop-shadow(0 0 28px rgba(190, 215, 240, 0.25));
+        animation: fluidRise 3.4s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+      }
+
+      @keyframes fluidRise {
+        0% {
+          clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+          filter: blur(6px);
+        }
+        50% {
+          clip-path: polygon(
+            0% 52%,
+            22% 46%,
+            45% 55%,
+            70% 45%,
+            100% 52%,
+            100% 100%,
+            0% 100%
+          );
+          filter: blur(1px);
+        }
+        100% {
+          clip-path: polygon(
+            0% 0%,
+            25% 0%,
+            50% 0%,
+            75% 0%,
+            100% 0%,
+            100% 100%,
+            0% 100%
+          );
+          filter: blur(0);
+        }
+      }
+
+      .water-drop {
+        position: absolute;
+        left: 69%;
+        bottom: 8px;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(
+          circle at 35% 30%,
+          #ffffff 0%,
+          #c8dcf0 65%,
+          rgba(160, 195, 230, 0.4) 100%
+        );
+        border-radius: 0 50% 50% 50%;
+        transform: rotate(45deg) scale(0);
+        opacity: 0;
+        filter: drop-shadow(0 0 8px rgba(210, 232, 255, 0.55));
+        pointer-events: none;
+        animation: dripFall 4.8s cubic-bezier(0.55, 0.06, 0.68, 0.19) 2.6s
+          infinite;
+      }
+
+      .drop-splash {
+        position: absolute;
+        left: 69%;
+        bottom: -74px;
+        width: 4px;
+        height: 2px;
+        border-radius: 50%;
+        border: 1px solid rgba(215, 235, 255, 0.6);
+        transform: translateX(-50%) scale(0.2);
+        opacity: 0;
+        pointer-events: none;
+        animation: splashRing 4.8s ease-out 2.6s infinite;
+      }
+
+      @keyframes dripFall {
+        0%,
+        10% {
+          transform: translateY(0) rotate(45deg) scale(0.1);
+          opacity: 0;
+          background: radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #c8dcf0 65%,
+            rgba(160, 195, 230, 0.4) 100%
+          );
+        }
+        38% {
+          transform: translateY(8px) rotate(45deg) scale(1, 1.15);
+          opacity: 0.95;
+          background: radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #6fb0f1 65%,
+            rgba(160, 195, 230, 0.4) 100%
+          );
+        }
+        46% {
+          transform: translateY(15px) rotate(45deg) scale(0.85, 1.35);
+          opacity: 1;
+          background: radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #6fb0f1 65%,
+            rgba(160, 195, 230, 0.4) 100%
+          );
+        }
+        64% {
+          transform: translateY(84px) rotate(45deg) scale(0.75, 1.45);
+          opacity: 0.9;
+          background: radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #6fb0f1 65%,
+            rgba(160, 195, 230, 0.4) 100%
+          );
+        }
+        67%,
+        100% {
+          transform: translateY(88px) rotate(45deg) scale(0);
+          opacity: 0;
+          background: radial-gradient(
+            circle at 35% 30%,
+            #ffffff 0%,
+            #c8dcf0 65%,
+            rgba(160, 195, 230, 0.4) 100%
+          );
+        }
+      }
+
+      @keyframes splashRing {
+        0%,
+        64% {
+          opacity: 0;
+          transform: translateX(-50%) scale(0.2);
+        }
+        67% {
+          opacity: 0.75;
+          transform: translateX(-50%) scale(0.6);
+        }
+        88%,
+        100% {
+          opacity: 0;
+          transform: translateX(-50%) scale(6.5);
+        }
+      }
+
+      .water-quote {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.35rem;
+        color: var(--text-secondary);
+        margin-top: 24px;
+        opacity: 0;
+        animation: gentleReveal 1.6s ease 1.9s forwards;
+      }
+
+      #enter-btn {
+        position: relative;
+        z-index: 2;
+        margin-top: 38px;
+        padding: 16px 36px 22px;
+        background: transparent;
+        border: none;
+        color: var(--text-primary);
+        cursor: pointer;
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        opacity: 0;
+        transform: translateY(18px);
+        pointer-events: none;
+        transition:
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.8s ease;
+      }
+
+      #enter-btn.visible {
+        animation: gentleReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        pointer-events: auto;
+      }
+
+      .boat-art {
+        position: relative;
+        width: 150px;
+        height: 68px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        animation: boatFloat 4.5s ease-in-out infinite;
+        transition:
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          opacity 0.6s ease;
+      }
+
+      #enter-btn.sailing .boat-art {
+        transform: translateX(180px) translateY(-6px);
+        opacity: 0;
+      }
+
+      .boat-svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        filter: drop-shadow(0 8px 20px rgba(190, 218, 245, 0.16));
+      }
+
+      .boat-sail-main {
+        fill: rgba(255, 255, 255, 0.12);
+        stroke: rgba(255, 255, 255, 0.75);
+        stroke-width: 1.2;
+        transition:
+          fill 0.45s ease,
+          stroke 0.45s ease;
+      }
+
+      .boat-sail-front {
+        fill: rgba(195, 220, 245, 0.08);
+        stroke: rgba(255, 255, 255, 0.55);
+        stroke-width: 1.1;
+        transition:
+          fill 0.45s ease,
+          stroke 0.45s ease;
+      }
+
+      .boat-hull {
+        fill: rgba(255, 255, 255, 0.16);
+        stroke: rgba(255, 255, 255, 0.88);
+        stroke-width: 1.3;
+        transition: fill 0.45s ease;
+      }
+
+      .boat-waterline {
+        stroke: rgba(190, 218, 245, 0.45);
+        stroke-width: 1;
+        stroke-dasharray: 4 4;
+        transition: stroke 0.45s ease;
+      }
+
+      .enter-label {
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: 1.25rem;
+        letter-spacing: 0.14em;
+        color: var(--text-primary);
+        position: relative;
+        transition:
+          color 0.4s ease,
+          letter-spacing 0.45s ease;
+      }
+
+      .enter-label::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: -6px;
+        width: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.8),
+          transparent
+        );
+        transform: translateX(-50%);
+        transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      @keyframes boatFloat {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(-1.5deg);
+        }
+        50% {
+          transform: translateY(-5px) rotate(1.8deg);
+        }
+      }
+
+      #enter-btn:hover .boat-art {
+        transform: translateX(8px) translateY(-3px);
+      }
+
+      #enter-btn:hover .boat-sail-main {
+        fill: rgba(255, 255, 255, 0.88);
+        stroke: #ffffff;
+      }
+
+      #enter-btn:hover .boat-sail-front {
+        fill: rgba(210, 230, 250, 0.65);
+        stroke: #ffffff;
+      }
+
+      #enter-btn:hover .boat-hull {
+        fill: rgba(255, 255, 255, 0.95);
+      }
+
+      #enter-btn:hover .boat-waterline {
+        stroke: rgba(255, 255, 255, 0.85);
+      }
+
+      #enter-btn:hover .enter-label {
+        color: #ffffff;
+        letter-spacing: 0.19em;
+      }
+
+      #enter-btn:hover .enter-label::after {
+        width: 120%;
+      }
+
+      @keyframes gentleReveal {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      #gallery-section {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 36px 28px 72px;
+        opacity: 0;
+        transform: translateY(14px);
+        transition:
+          opacity 1.3s ease 0.35s,
+          transform 1.3s ease 0.35s;
+      }
+
+      #gallery-section.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .gallery-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 22px;
+        margin-bottom: 44px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .gallery-brand {
+        font-family: var(--font-serif);
+        font-size: 1.45rem;
+        letter-spacing: 0.22em;
+        color: var(--text-primary);
+      }
+
+      .gallery-counter {
+        font-size: 0.85rem;
+        letter-spacing: 0.22em;
+        color: var(--text-secondary);
+        background: var(--surface-glass);
+        padding: 8px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+      }
+
+      .main-stage {
+        display: grid;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 56px;
+        align-items: center;
+        margin-bottom: 56px;
+      }
+
+      .artwork-stage-wrap {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .artwork-stage-wrap::before {
+        content: "";
+        position: absolute;
+        width: 85%;
+        height: 85%;
+        background: radial-gradient(
+          circle,
+          var(--glow-color) 0%,
+          transparent 72%
+        );
+        filter: blur(28px);
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .artwork-frame {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        min-height: 430px;
+        max-height: 66vh;
+        padding: 26px;
+        border-radius: 18px;
+        background: linear-gradient(
+          145deg,
+          rgba(255, 255, 255, 0.045),
+          rgba(255, 255, 255, 0.015)
+        );
+        backdrop-filter: blur(12px);
+        border: 1px solid var(--border-soft);
+        box-shadow:
+          0 30px 70px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .artwork-frame img {
+        max-width: 100%;
+        max-height: calc(66vh - 52px);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+        border-radius: 6px;
+        filter: grayscale(100%) contrast(112%);
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        transition:
+          opacity 0.55s ease,
+          transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 0.55s ease;
+      }
+
+      .artwork-frame img.switching {
+        opacity: 0;
+        transform: scale(0.97);
+        filter: grayscale(100%) blur(4px);
+      }
+
+      .artwork-details {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      .artwork-number {
+        font-size: 0.78rem;
+        letter-spacing: 0.3em;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .artwork-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2.1rem, 3.6vw, 3rem);
+        font-weight: 400;
+        line-height: 1.15;
+        margin-bottom: 14px;
+        color: #ffffff;
+      }
+
+      .artwork-meta {
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+        padding-bottom: 22px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+
+      .artwork-description {
+        font-size: 1.02rem;
+        line-height: 1.85;
+        font-weight: 300;
+        color: #d6dee8;
+        margin-bottom: 36px;
+      }
+
+      .stage-controls {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .btn-next {
+        padding: 15px 32px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.92);
+        color: #0b0e13;
+        border: none;
+        font-family: var(--font-sans);
+        font-size: 0.84rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-next:hover {
+        background: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(200, 220, 240, 0.25);
+      }
+
+      .btn-prev {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--surface-glass);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-soft);
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-prev:hover {
+        color: #ffffff;
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .thumbnails-section {
+        border-top: 1px solid var(--border-soft);
+        padding-top: 28px;
+      }
+
+      .thumbnails-label {
+        font-size: 0.76rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--text-secondary);
+        margin-bottom: 18px;
+      }
+
+      .thumbnails-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 165px));
+        justify-content: center;
+        gap: 16px;
+      }
+
+      .thumb-card {
+        background: var(--surface-glass);
+        border: 1px solid var(--border-soft);
+        border-radius: 12px;
+        padding: 8px;
+        cursor: pointer;
+        opacity: 0.65;
+        transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .thumb-card:hover {
+        opacity: 1;
+        transform: translateY(-4px) scale(1.03);
+        border-color: rgba(255, 255, 255, 0.32);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .thumb-img-box {
+        width: 100%;
+        height: 82px;
+        border-radius: 7px;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding: 4px;
+      }
+
+      .thumb-img-box img {
+        max-width: 100%;
+        max-height: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        filter: grayscale(100%) contrast(115%);
+        border-radius: 4px;
+      }
+
+      .thumb-caption {
+        margin-top: 8px;
+        font-family: var(--font-serif);
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+      }
+
+      .thumb-card.active .thumb-caption {
+        color: #ffffff;
+      }
+
+      @media (max-width: 920px) {
+        .main-stage {
+          grid-template-columns: 1fr;
+          gap: 32px;
+        }
+        .artwork-frame {
+          min-height: 300px;
+          padding: 16px;
+        }
+        .thumbnails-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      @media (max-width: 540px) {
+        .thumbnails-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section id="intro-screen">
+      <div class="ambient-waves">
+        <div class="wave-ring"></div>
+        <div class="wave-ring"></div>
+        <div class="wave-ring"></div>
+      </div>
+
+      <div class="water-hero">
+        <div class="water-eyebrow">Special Exhibition on Water</div>
+        <div class="water-drop-origin">
+          <h1 class="water-title">WATER</h1>
+          <span class="water-drop" aria-hidden="true"></span>
+          <span class="drop-splash" aria-hidden="true"></span>
+        </div>
+        <p class="water-quote">
+          Only in calm water is the light of the stars reflected (Chinese
+          proverb)
+        </p>
+      </div>
+
+      <button id="enter-btn" type="button" aria-label="Ausstellung betreten">
+        <span class="boat-art" aria-hidden="true">
+          <svg
+            class="boat-svg"
+            viewBox="0 0 160 72"
+            fill="none"
+            xmlns="http://w3.org"
+          >
+            <path
+              class="boat-sail-main"
+              d="M78 6 L78 46 L34 46 C52 34 66 20 78 6 Z"
+            />
+            <path class="boat-sail-front" d="M84 14 L122 46 L84 46 Z" />
+            <path
+              class="boat-hull"
+              d="M22 50 L138 50 L122 61 C100 63 58 63 36 61 Z"
+            />
+            <path class="boat-waterline" d="M12 66 Q 46 63, 80 66 T 148 66" />
+          </svg>
+        </span>
+        <span class="enter-label">↪ click here to enter the exhibition</span>
+      </button>
+    </section>
+
+    <main id="gallery-section">
+      <header class="gallery-header">
+        <div class="gallery-brand">
+          WATER <span>— Pencil/charcoal/ink studies</span>
+        </div>
+        <div class="gallery-counter" id="counter-display">
+          Work of art 01 / 20
+        </div>
+      </header>
+
+      <div class="main-stage">
+        <div class="artwork-frame">
+          <img
+            id="main-image"
+            src=""
+            alt="Schwarz-Weiß Gemälde zum Thema Wasser"
+          />
+        </div>
+
+        <div class="artwork-details">
+          <div>
+            <div class="artwork-number" id="art-number">STUDY I</div>
+            <h2 class="artwork-title" id="art-title">Titel des Gemäldes</h2>
+            <div class="artwork-meta" id="art-meta">
+              Künstler &bull; Technik
+            </div>
+            <p class="artwork-description" id="art-desc">Beschreibung</p>
+          </div>
+
+          <div class="stage-controls">
+            <button
+              class="btn-prev"
+              id="prev-btn"
+              type="button"
+              title="Vorheriges Bild"
+            >
+              &larr;
+            </button>
+            <button class="btn-next" id="next-btn" type="button">
+              next artwork &rarr;
+            </button>
+          </div>
+          <br />
+          <button
+            class="btn-next"
+            type="button"
+            style="transform: scale(0.75); justify-content: left"
+            onclick="
+              window.location.href = 'https://ralbersme.github.io/myArtGallery/'
+            "
+          >
+            ⤇ back to the main page
+          </button>
+        </div>
+      </div>
+
+      <section class="thumbnails-section">
+        <div class="thumbnails-label">Collection Overview</div>
+        <div class="thumbnails-grid" id="thumbnails-grid"></div>
+      </section>
+      <div>
+        <br /><br />
+        Reinhild's myWater - copyright &copy; 2026 all rights reserved
+      </div>
+    </main>
+
+    <script>
+      const artworks = [
+        {
+          roman: "STUDY I",
+          title: "Quiet Lake",
+          meta: "Charcoal 2026",
+          description: "Quiet Lake",
+          image: "Images/Bild1.png",
+        },
+        {
+          roman: "STUDY II",
+          title: "The wave",
+          meta: "Charcoal 2026",
+          description: "Boat in high waves",
+          image: "Images/Bild2.png",
+        },
+        {
+          roman: "STUDY III",
+          title: "Sailing ship",
+          meta: "Charcoal 2026",
+          description: "Traditional sailing ship on the high seas",
+          image: "Images/Bild3.png",
+        },
+        {
+          roman: "STUDY IV",
+          title: "The bridge",
+          meta: "Pencil 2026",
+          description: "The Bridge by the Lake",
+          image: "Images/Bild4.png",
+        },
+        {
+          roman: "STUDY V",
+          title: "Boat on Land",
+          meta: "Pencil 2026",
+          description: "The boat is taking a break",
+          image: "Images/Bild5.png",
+        },
+        {
+          roman: "STUDY VI",
+          title: "The angler",
+          meta: "Pencil 2026",
+          description: "The angler pursuing his hobby",
+          image: "Images/Bild6.png",
+        },
+        {
+          roman: "STUDY VII",
+          title: "The waterfall",
+          meta: "Charcoal 2026",
+          description: "The waterfall from the mountains",
+          image: "Images/Bild7.png",
+        },
+        {
+          roman: "STUDY VIII",
+          title: "The Viking ship",
+          meta: "Pencil 2026",
+          description: "The Viking ship on course",
+          image: "Images/Bild8.png",
+        },
+        {
+          roman: "STUDY IX",
+          title: "The Underwater World",
+          meta: "Charcoal 2026",
+          description: "The Joyful Life Underwater",
+          image: "Images/Bild9.png",
+        },
+        {
+          roman: "STUDY X",
+          title: "The research vessel",
+          meta: "Pencil 2026",
+          description: "The research vessel has docked. ",
+          image: "Images/Bild10.png",
+        },
+        {
+          roman: "STUDY XI",
+          title: "Steamboat",
+          meta: "Charcoal 2026",
+          description: "Steamboat on Course",
+          image: "Images/Bild11.png",
+        },
+        {
+          roman: "STUDY XII",
+          title: "Rest period",
+          meta: "Pencil 2026",
+          description: "A moment of rest by the water",
+          image: "Images/Bild12.png",
+        },
+        {
+          roman: "STUDY XIII",
+          title: "Rainy Day",
+          meta: "Charcoal 2026",
+          description: "View of a street lamp in the rain",
+          image: "Images/Bild13.png",
+        },
+        {
+          roman: "STUDY XIV",
+          title: "Windmill",
+          meta: "Ink / Ballpoint pen 2026",
+          description: "Windmill by the stream",
+          image: "Images/Bild14.png",
+        },
+        {
+          roman: "STUDY XV",
+          title: "Lighthouse",
+          meta: "Ink / Ballpoint pen 2026",
+          description: "Lighthouse by the sea",
+          image: "Images/Bild15.png",
+        },
+        {
+          roman: "STUDY XVI",
+          title: "By the lake",
+          meta: "Ink / Ballpoint pen 2026",
+          description: "View of the fisherman’s cottage by the lake",
+          image: "Images/Bild16.png",
+        },
+        {
+          roman: "STUDY XVII",
+          title: "Droplets",
+          meta: "Charcoal /Pencil 2026",
+          description: "Droplets in liquid",
+          image: "Images/Bild17.png",
+        },
+        {
+          roman: "STUDY XVIII",
+          title: "Yacht",
+          meta: "Pencil 2026",
+          description: "Yacht at sea",
+          image: "Images/Bild18.png",
+        },
+        {
+          roman: "STUDY XIX",
+          title: "Fish",
+          meta: "Pencil 2026",
+          description: "Fish in a bag",
+          image: "Images/Bild19.png",
+        },
+        {
+          roman: "STUDY XX",
+          title: "Vacation trip",
+          meta: "Ink / Ballpoint pen 2026",
+          description: "Holiday trip to the seaside",
+          image: "Images/Bild20.png",
+        },
+        {
+          roman: "STUDY XXI",
+          title: "Fishing harbor",
+          meta: "Pencil 2026",
+          description: "Boats in the fishing harbor",
+          image: "Images/Bild21.png",
+        },
+      ];
+
+      const introScreen = document.getElementById("intro-screen");
+      const enterBtn = document.getElementById("enter-btn");
+      const gallerySection = document.getElementById("gallery-section");
+
+      const mainImage = document.getElementById("main-image");
+      const artNumber = document.getElementById("art-number");
+      const artTitle = document.getElementById("art-title");
+      const artMeta = document.getElementById("art-meta");
+      const artDesc = document.getElementById("art-desc");
+      const counterDisplay = document.getElementById("counter-display");
+      const thumbnailsGrid = document.getElementById("thumbnails-grid");
+      const nextBtn = document.getElementById("next-btn");
+      const prevBtn = document.getElementById("prev-btn");
+
+      let currentIndex = 0;
+
+      window.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+          enterBtn.classList.add("visible");
+        }, 3100);
+
+        renderThumbnails();
+        updateArtwork(0, false);
+      });
+
+      enterBtn.addEventListener("click", () => {
+        introScreen.classList.add("hidden");
+        gallerySection.classList.add("active");
+      });
+
+      function renderThumbnails() {
+        thumbnailsGrid.innerHTML = "";
+        artworks.forEach((art, index) => {
+          if (index === currentIndex) return;
+
+          const card = document.createElement("div");
+          card.className = "thumb-card";
+          card.innerHTML = `
+          <div class="thumb-img-box">
+            <img src="${art.image}" alt="${art.title}" loading="lazy" />
+          </div>
+          <div class="thumb-caption">0${index + 1} · ${art.title}</div>
+        `;
+          card.addEventListener("click", () => {
+            updateArtwork(index, true);
+          });
+          thumbnailsGrid.appendChild(card);
+        });
+      }
+
+      function updateArtwork(index, animate = true) {
+        currentIndex = index;
+        const art = artworks[currentIndex];
+
+        if (animate) {
+          mainImage.classList.add("switching");
+          setTimeout(() => {
+            applyArtworkData(art);
+            mainImage.classList.remove("switching");
+          }, 300);
+        } else {
+          applyArtworkData(art);
+        }
+
+        renderThumbnails();
+      }
+
+      function applyArtworkData(art) {
+        mainImage.src = art.image;
+        mainImage.alt = art.title;
+        artNumber.textContent = art.roman;
+        artTitle.textContent = art.title;
+        artMeta.textContent = art.meta;
+        artDesc.textContent = art.description;
+        counterDisplay.textContent = `WERK 0${currentIndex + 1} / 0${artworks.length}`;
+      }
+
+      nextBtn.addEventListener("click", () => {
+        const nextIndex = (currentIndex + 1) % artworks.length;
+        updateArtwork(nextIndex, true);
+      });
+
+      prevBtn.addEventListener("click", () => {
+        const prevIndex =
+          (currentIndex - 1 + artworks.length) % artworks.length;
+        updateArtwork(prevIndex, true);
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (!gallerySection.classList.contains("active")) return;
+        if (e.key === "ArrowRight") nextBtn.click();
+        if (e.key === "ArrowLeft") prevBtn.click();
+      });
+    </script>
+  </body>
+</html>
